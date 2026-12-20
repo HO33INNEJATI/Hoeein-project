@@ -2,409 +2,259 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hossein Nejati | Portfolio</title>
-
-<style>
-:root {
-  --accent: #a855f7;
-  --bg: #0b0813;
-  --panel: #171121;
-  --text: #f7f1ff;
-  --muted: #aaa0b8;
-}
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  background:
-    radial-gradient(circle at 80% 10%, #51208044, transparent 35%),
-    var(--bg);
-  color: var(--text);
-  font-family: Tahoma, Arial, sans-serif;
-  min-height: 100vh;
-  transition: .3s;
-}
-
-nav {
-  max-width: 1100px;
-  margin: auto;
-  padding: 25px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 15px;
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: bold;
-  color: var(--accent);
-}
-
-.nav-actions {
-  display: flex;
-  gap: 10px;
-}
-
-button {
-  cursor: pointer;
-  border: 1px solid #ffffff20;
-  border-radius: 12px;
-  padding: 10px 15px;
-  background: #ffffff0c;
-  color: var(--text);
-  transition: .25s;
-}
-
-button:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.container {
-  max-width: 1000px;
-  margin: 55px auto;
-  padding: 20px;
-}
-
-.hero {
-  background: linear-gradient(135deg,#211431,#171121);
-  border: 1px solid #ffffff12;
-  border-radius: 28px;
-  padding: 65px 35px;
-  text-align: center;
-  box-shadow: 0 20px 70px #0005;
-  animation: appear .8s ease;
-}
-
-.avatar {
-  width: 105px;
-  height: 105px;
-  margin: auto auto 25px;
-  border-radius: 35px;
-  display: grid;
-  place-items: center;
-  font-size: 42px;
-  font-weight: bold;
-  color: white;
-  background: linear-gradient(135deg,var(--accent),#5221a0);
-  box-shadow: 0 0 35px #a855f755;
-}
-
-.tag {
-  color: var(--accent);
-  font-size: 13px;
-  margin-bottom: 18px;
-  letter-spacing: 2px;
-}
-
-h1 {
-  font-size: clamp(30px,6vw,48px);
-  margin-bottom: 15px;
-}
-
-.description {
-  color: var(--muted);
-  line-height: 2;
-  max-width: 550px;
-  margin: auto;
-}
-
-.section-title {
-  font-size: 23px;
-  margin: 45px 0 20px;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
-  gap: 17px;
-}
-
-.card {
-  background: #ffffff09;
-  border: 1px solid #ffffff12;
-  border-radius: 20px;
-  padding: 25px;
-  backdrop-filter: blur(15px);
-  transition: .3s;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  border-color: var(--accent);
-}
-
-.card-icon {
-  font-size: 30px;
-  margin-bottom: 15px;
-}
-
-.card h3 {
-  margin-bottom: 10px;
-}
-
-.card p {
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 13px;
-}
-
-.edit-area {
-  background: var(--panel);
-  border: 1px solid #ffffff15;
-  border-radius: 20px;
-  padding: 25px;
-  margin-top: 25px;
-}
-
-input {
-  width: 100%;
-  background: #ffffff0c;
-  border: 1px solid #ffffff20;
-  border-radius: 10px;
-  padding: 13px;
-  color: white;
-  margin: 12px 0;
-  outline: none;
-}
-
-input:focus {
-  border-color: var(--accent);
-}
-
-.primary {
-  background: var(--accent);
-  border: none;
-  color: white;
-  font-weight: bold;
-}
-
-.color-row {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  margin-top: 18px;
-}
-
-input[type="color"] {
-  width: 55px;
-  height: 42px;
-  padding: 3px;
-  margin: 0;
-  cursor: pointer;
-}
-
-footer {
-  text-align: center;
-  padding: 40px 15px;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-[dir="ltr"] .hero,
-[dir="ltr"] .edit-area {
-  text-align: center;
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media(max-width:600px) {
-  nav { flex-wrap: wrap; }
-  .hero { padding: 45px 18px; }
-  .container { margin-top: 20px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101113">
+  <title>HOSSEIN | Personal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<nav>
-  <div class="logo">HN.</div>
-  <div class="nav-actions">
-    <button onclick="toggleLanguage()" id="langBtn">English</button>
-    <button onclick="document.getElementById('settings').scrollIntoView({behavior:'smooth'})">⚙️</button>
-  </div>
-</nav>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
 
-<main class="container">
+  <header class="navbar">
+    <a class="brand" href="#home">
+      <span class="brand-symbol">H</span>
+      <span data-i18n="name">حسین</span><span class="brand-dot">.</span>
+    </a>
 
-<section class="hero">
-  <div class="avatar">HN</div>
-  <div class="tag" id="tag">PERSONAL PORTFOLIO</div>
-  <h1 id="name">حسین نجاتی</h1>
-  <p class="description" id="bio">
-    سلام! به وب‌سایت شخصی من خوش آمدید.
-    اینجا جایی برای معرفی من، علایقم و مسیر پیشرفتم است.
-  </p>
-</section>
+    <nav class="nav-links">
+      <a href="#home" data-i18n="home">خانه</a>
+      <a href="#about" data-i18n="about">درباره من</a>
+      <a href="#interests" data-i18n="interests">علایق</a>
+      <a href="#projects" data-i18n="projects">پروژه‌ها</a>
+    </nav>
 
-<h2 class="section-title" id="interestTitle">✨ علایق من</h2>
+    <div class="nav-tools">
+      <label class="color-picker" title="Choose accent color">
+        <input type="color" id="themeColor" value="#c5c6c8">
+        <span>◉</span>
+      </label>
+      <button id="languageBtn" class="language-btn">EN</button>
+    </div>
+  </header>
 
-<div class="cards" id="interestCards"></div>
+  <main>
+    <section class="hero section-container" id="home">
+      <div class="hero-copy">
+        <div class="overline">
+          <span class="overline-line"></span>
+          <span data-i18n="welcome">به فضای شخصی من خوش آمدید</span>
+        </div>
 
-<section class="edit-area">
-  <h3 id="editTitle">✏️ ویرایش علایق</h3>
-  <input id="interestInput" placeholder="علاقه جدید را وارد کن...">
-  <button class="primary" onclick="addInterest()" id="addBtn">افزودن علاقه +</button>
-</section>
+        <p class="hero-kicker">PERSONAL PORTFOLIO / 2026</p>
 
-<section id="settings" class="edit-area">
-  <h3 id="settingsTitle">🎨 شخصی‌سازی سایت</h3>
-  <div class="color-row">
-    <span id="colorLabel">رنگ اصلی سایت:</span>
-    <input type="color" id="colorPicker" value="#a855f7">
-  </div>
-  <p style="color:var(--muted);font-size:12px;margin-top:12px" id="colorHint">
-    رنگ دلخواهت را انتخاب کن تا تغییرات را زنده ببینی.
-  </p>
-</section>
+        <h1>
+          <span data-i18n="hello">سلام، من</span>
+          <span class="hero-name" data-i18n="name">حسین</span>
+          <span data-i18n="am">هستم.</span>
+        </h1>
 
-</main>
+        <h2 data-i18n="subtitle">علاقه‌مند به تکنولوژی، طراحی و برنامه‌نویسی</h2>
+        <p class="hero-description" data-i18n="intro">
+          فضایی برای نمایش علایق، ایده‌ها و مسیر خلاقانه من.
+        </p>
 
-<footer id="footer">
-  Designed with ♥ by Hossein Nejati
-</footer>
+        <div class="hero-actions">
+          <a class="button button-light" href="#about" data-i18n="discover">بیشتر درباره من</a>
+          <a class="button button-outline" href="#projects" data-i18n="seeProjects">مشاهده پروژه‌ها</a>
+        </div>
 
-<script>
-let interests = [
-  {icon:"💻",fa:"برنامه‌نویسی",en:"Programming"},
-  {icon:"⚽",fa:"فوتبال",en:"Football"},
-  {icon:"🎮",fa:"بازی‌های ویدیویی",en:"Gaming"},
-  {icon:"🚘",fa:"خودرو",en:"Cars"},
-  {icon:"🎬",fa:"فیلم و سینما",en:"Movies"}
-];
+        <div class="hero-meta">
+          <span>DESIGN</span>
+          <span class="meta-divider"></span>
+          <span>TECHNOLOGY</span>
+          <span class="meta-divider"></span>
+          <span>CREATIVITY</span>
+        </div>
+      </div>
 
-let english = false;
+      <div class="hero-art">
+        <div class="art-orbit orbit-a"></div>
+        <div class="art-orbit orbit-b"></div>
+        <div class="art-disc">
+          <div class="disc-inner">
+            <span class="disc-small">THE PERSONAL EDITION</span>
+            <span class="disc-letter">H</span>
+            <span class="disc-line"></span>
+            <span class="disc-caption" data-i18n="creative">ذهن خلاق</span>
+          </div>
+        </div>
+        <div class="art-label label-top">EST. 2026</div>
+        <div class="art-label label-bottom">H / 001</div>
+      </div>
+    </section>
 
-const translations = {
-  fa: {
-    tag:"PERSONAL PORTFOLIO",
-    name:"حسین نجاتی",
-    bio:"سلام! به وب‌سایت شخصی من خوش آمدید. اینجا جایی برای معرفی من، علایقم و مسیر پیشرفتم است.",
-    interestTitle:"✨ علایق من",
-    editTitle:"✏️ ویرایش علایق",
-    addBtn:"افزودن علاقه +",
-    placeholder:"علاقه جدید را وارد کن...",
-    settingsTitle:"🎨 شخصی‌سازی سایت",
-    colorLabel:"رنگ اصلی سایت:",
-    colorHint:"رنگ دلخواهت را انتخاب کن تا تغییرات را زنده ببینی.",
-    footer:"طراحی شده با ♥ توسط حسین نجاتی"
-  },
-  en: {
-    tag:"PERSONAL PORTFOLIO",
-    name:"Hossein Nejati",
-    bio:"Hello! Welcome to my personal website. A place to introduce myself, my interests and my journey.",
-    interestTitle:"✨ My Interests",
-    editTitle:"✏️ Edit Interests",
-    addBtn:"Add Interest +",
-    placeholder:"Enter a new interest...",
-    settingsTitle:"🎨 Customize Website",
-    colorLabel:"Main website color:",
-    colorHint:"Choose your favorite color and see the changes live.",
-    footer:"Designed with ♥ by Hossein Nejati"
-  }
-};
+    <div class="ticker">
+      <div class="ticker-track">
+        <span>CREATIVE THINKING</span><b>✦</b>
+        <span>MODERN TECHNOLOGY</span><b>✦</b>
+        <span>PERSONAL JOURNEY</span><b>✦</b>
+        <span>CREATIVE THINKING</span><b>✦</b>
+        <span>MODERN TECHNOLOGY</span><b>✦</b>
+      </div>
+    </div>
 
-function renderInterests() {
-  const area = document.getElementById("interestCards");
-  area.innerHTML = "";
+    <section class="section-container section-block" id="about">
+      <div class="section-heading">
+        <span class="section-number">01 — ABOUT</span>
+        <h2 data-i18n="about">درباره من</h2>
+      </div>
 
-  interests.forEach((item,index) => {
-    const card = document.createElement("div");
-    card.className = "card";
+      <div class="about-layout">
+        <div class="about-intro luxury-card">
+          <span class="card-eyebrow" data-i18n="who">معرفی کوتاه</span>
+          <h3 data-i18n="aboutTitle">همیشه در حال یادگیری و ساختن</h3>
+          <p data-i18n="aboutText">
+            من حسین هستم و به تکنولوژی، برنامه‌نویسی، طراحی و یادگیری موضوعات جدید علاقه دارم. دوست دارم ایده‌هایم را به پروژه‌های واقعی تبدیل کنم.
+          </p>
+        </div>
 
-    const icon = document.createElement("div");
-    icon.className = "card-icon";
-    icon.textContent = item.icon;
+        <div class="about-details">
+          <div class="detail-row">
+            <span>01</span>
+            <p data-i18n="curious">کنجکاو و یادگیرنده</p>
+            <span class="detail-mark">↗</span>
+          </div>
+          <div class="detail-row">
+            <span>02</span>
+            <p data-i18n="creative">ذهن خلاق</p>
+            <span class="detail-mark">↗</span>
+          </div>
+          <div class="detail-row">
+            <span>03</span>
+            <p data-i18n="ambitious">هدفمند و آینده‌نگر</p>
+            <span class="detail-mark">↗</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-    const title = document.createElement("h3");
-    title.textContent = english ? item.en : item.fa;
+    <section class="section-container section-block" id="interests">
+      <div class="section-heading">
+        <span class="section-number">02 — INTERESTS</span>
+        <h2 data-i18n="interests">علایق من</h2>
+        <p data-i18n="interestDescription">موضوعاتی که دوست دارم کشف کنم و درباره‌شان یاد بگیرم.</p>
+      </div>
 
-    const remove = document.createElement("button");
-    remove.textContent = "×";
-    remove.style.marginTop = "15px";
-    remove.onclick = () => {
-      interests.splice(index,1);
-      renderInterests();
-      saveData();
-    };
+      <div class="luxury-card interests-card">
+        <div class="interest-controls">
+          <input id="interestSearch" type="search" data-i18n-placeholder="searchInterest" placeholder="جست‌وجوی علاقه...">
+          <div class="custom-interest">
+            <input id="interestInput" type="text" data-i18n-placeholder="customInterest" placeholder="علاقه دلخواه...">
+            <button id="addInterestBtn" class="button button-light" data-i18n="add">افزودن</button>
+          </div>
+        </div>
 
-    card.append(icon,title,remove);
-    area.appendChild(card);
-  });
-}
+        <div id="interestCategories" class="category-list"></div>
 
-function addInterest() {
-  const input = document.getElementById("interestInput");
-  const value = input.value.trim();
+        <div class="interest-section">
+          <div class="subheading">
+            <h3 data-i18n="availableInterests">علایق پیشنهادی</h3>
+            <span data-i18n="chooseHint">برای انتخاب کلیک کن</span>
+          </div>
+          <div id="interestsList" class="interest-list"></div>
+        </div>
 
-  if (!value) return;
+        <div class="selected-section">
+          <div class="subheading">
+            <h3 data-i18n="selectedInterests">انتخاب‌های من</h3>
+            <span class="count" id="interestCount">0</span>
+            <button id="clearInterests" class="clear-button" data-i18n="clearAll">پاک کردن همه</button>
+          </div>
+          <div id="selectedInterestsList" class="selected-list"></div>
+        </div>
+      </div>
+    </section>
 
-  interests.push({
-    icon:"⭐",
-    fa:value,
-    en:value
-  });
+    <section class="section-container section-block" id="projects">
+      <div class="section-heading">
+        <span class="section-number">03 — SELECTED WORK</span>
+        <h2 data-i18n="projects">پروژه‌های من</h2>
+      </div>
 
-  input.value = "";
-  renderInterests();
-  saveData();
-}
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-top"><span>PROJECT / 001</span><span>↗</span></div>
+          <div class="project-symbol">H.</div>
+          <h3>Personal Website</h3>
+          <p data-i18n="projectOne">ساخت فضای شخصی با طراحی مدرن و امکانات تعاملی.</p>
+          <div class="project-footer">HTML / CSS / JS</div>
+        </article>
 
-function toggleLanguage() {
-  english = !english;
-  document.documentElement.lang = english ? "en" : "fa";
-  document.documentElement.dir = english ? "ltr" : "rtl";
+        <article class="project-card">
+          <div class="project-top"><span>PROJECT / 002</span><span>↗</span></div>
+          <div class="project-symbol">✳</div>
+          <h3>Creative Design</h3>
+          <p data-i18n="projectTwo">ایده‌های خلاقانه در طراحی و ساخت محتوای بصری.</p>
+          <div class="project-footer">DESIGN / UI</div>
+        </article>
 
-  const t = english ? translations.en : translations.fa;
+        <article class="project-card">
+          <div class="project-top"><span>PROJECT / 003</span><span>↗</span></div>
+          <div class="project-symbol">⌁</div>
+          <h3>Future Projects</h3>
+          <p data-i18n="projectThree">ایده‌ها و پروژه‌هایی که در آینده توسعه می‌دهم.</p>
+          <div class="project-footer">COMING SOON</div>
+        </article>
+      </div>
+    </section>
 
-  Object.keys(t).forEach(key => {
-    const element = document.getElementById(key);
-    if(element) element.textContent = t[key];
-  });
+    <section class="section-container section-block" id="planner">
+      <div class="section-heading">
+        <span class="section-number">04 — DAILY PLANNER</span>
+        <h2 data-i18n="tasks">برنامه روزانه</h2>
+        <p data-i18n="taskDescription">کارهای خودت را بنویس و پیشرفتت را دنبال کن.</p>
+      </div>
 
-  document.getElementById("interestInput").placeholder = t.placeholder;
-  document.getElementById("langBtn").textContent = english ? "فارسی" : "English";
+      <div class="luxury-card planner-card">
+        <div class="task-entry">
+          <input id="taskInput" type="text" data-i18n-placeholder="taskPlaceholder" placeholder="کار جدید را بنویس...">
+          <button id="addTaskBtn" class="button button-light" data-i18n="addTask">افزودن کار</button>
+        </div>
+        <div class="task-summary">
+          <span id="taskSummary"></span>
+          <div class="progress-track"><div id="taskProgressBar"></div></div>
+        </div>
+        <div id="taskList" class="task-list"></div>
+      </div>
+    </section>
 
-  renderInterests();
-}
+    <section class="section-container section-block" id="weather">
+      <div class="section-heading">
+        <span class="section-number">05 — WEATHER</span>
+        <h2 data-i18n="weatherTitle">آب‌وهوای شهر</h2>
+      </div>
 
-function saveData() {
-  localStorage.setItem("hn-interests",JSON.stringify(interests));
-}
+      <div class="luxury-card weather-card">
+        <div class="weather-search">
+          <input id="cityInput" type="text" data-i18n-placeholder="cityPlaceholder" placeholder="نام شهر را وارد کن">
+          <button id="weatherBtn" class="button button-light" data-i18n="checkWeather">بررسی آب‌وهوا</button>
+        </div>
+        <div class="weather-display">
+          <div class="weather-icon">◌</div>
+          <div>
+            <h3 id="weatherTemp">--°C</h3>
+            <p id="weatherDescription" data-i18n="weatherDefault">نام شهر را وارد کن تا وضعیت هوا نمایش داده شود.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-const saved = localStorage.getItem("hn-interests");
-if(saved) {
-  try {
-    interests = JSON.parse(saved);
-  } catch(error) {}
-}
+  <footer class="footer">
+    <a class="brand" href="#home">
+      <span class="brand-symbol">H</span>
+      <span data-i18n="name">حسین</span><span class="brand-dot">.</span>
+    </a>
+    <span>© 2026 — <span data-i18n="rights">تمامی حقوق محفوظ است.</span></span>
+    <span data-i18n="madeWith">ساخته شده با علاقه و خلاقیت</span>
+  </footer>
 
-const picker = document.getElementById("colorPicker");
-
-picker.addEventListener("input",event => {
-  document.documentElement.style.setProperty("--accent",event.target.value);
-  localStorage.setItem("hn-color",event.target.value);
-});
-
-const savedColor = localStorage.getItem("hn-color");
-if(savedColor) {
-  document.documentElement.style.setProperty("--accent",savedColor);
-  picker.value = savedColor;
-}
-
-renderInterests();
-</script>
-
+  <script src="script.js"></script>
 </body>
 </html>
