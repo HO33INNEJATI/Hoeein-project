@@ -177,6 +177,19 @@ let selectedInterests = loadData("selectedInterests", []);
 let customInterests = loadData("customInterests", []);
 let tasks = loadData("tasks", []);
 
+// Supabase: فقط کلید عمومی (Publishable) در مرورگر قرار می‌گیرد.
+const SUPABASE_URL = "https://aukjyougbhedmkuccdxl.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_SQrhUKQTzfIEJJLAMDXf7g_OUfq7tpI";
+const SETTINGS_KEY = "portfolio_settings";
+const supabaseClient = window.supabase?.createClient
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY)
+  : null;
+
+let isAdmin = false;
+let currentAdminUser = null;
+let themeColor = localStorage.getItem("themeColor") || "#c5c6c8";
+let remoteSaveTimer = null;
+
 function t(key) {
   return translations[language][key] ?? key;
 }
@@ -185,6 +198,217 @@ function saveData() {
   localStorage.setItem("selectedInterests", JSON.stringify(selectedInterests));
   localStorage.setItem("customInterests", JSON.stringify(customInterests));
   localStorage.setItem("tasks", JSON.stringify(tasks));
+  localStorage.setItem("language", language);
+  localStorage.setItem("themeColor", themeColor);
+
+  // تغییرات فقط برای مدیر تأییدشده به دیتابیس فرستاده می‌شود.
+  if (isAdmin && supabaseClient) {
+    clearTimeout(remoteSaveTimer);
+    remoteSaveTimer = setTimeout(saveSettingsToSupabase, 450);
+  }
+}
+
+function getSettingsPayload() {
+  return {
+    selectedInterests,
+    customInterests,
+    tasks,
+    language,
+    themeColor
+  };
+}
+
+async function saveSettingsToSupabase() {
+  if (!isAdmin || !supabaseClient) return;
+
+  const { error } = await supabaseClient
+    .from("site_settings")
+    .upsert({ key: SETTINGS_KEY, value: getSettingsPayload() }, { onConflict: "key" });
+
+  if (error) {
+    console.error("Supabase settings save error:", error.message);
+    showAdminMessage("ذخیره در سرور انجام نشد: " + error.message, "error");
+  } else {
+    showAdminMessage("تغییرات با موفقیت در سرور ذخیره شد.", "success");
+  }
+}
+
+async function loadSettingsFromSupabase() {
+  if (!supabaseClient) return false;
+
+  const { data, error } = await supabaseClient
+    .from("site_settings")
+    .select("value")
+    .eq("key", SETTINGS_KEY)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Supabase settings load error:", error.message);
+    return false;
+  }
+
+  const settings = data?.value;
+  if (!settings || typeof settings !== "object") return false;
+
+  if (Array.isArray(settings.selectedInterests)) selectedInterests = settings.selectedInterests;
+  if (Array.isArray(settings.customInterests)) customInterests = settings.customInterests;
+  if (Array.isArray(settings.tasks)) tasks = settings.tasks;
+  if (settings.language === "fa" || settings.language === "en") language = settings.language;
+  if (typeof settings.themeColor === "string" && /^#[0-9a-f]{6}$/i.test(settings.themeColor)) {
+    themeColor = settings.themeColor;
+  }
+
+  localStorage.setItem("selectedInterests", JSON.stringify(selectedInterests));
+  localStorage.setItem("customInterests", JSON.stringify(customInterests));
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  localStorage.setItem("language", language);
+  localStorage.setItem("themeColor", themeColor);
+  return true;
+}
+
+function showAdminMessage(message, type = "") {
+  const target = document.getElementById("adminMessage");
+  if (!target) return;
+  target.textContent = message;
+  target.className = "admin-message" + (type ? " " + type : "");
+}
+
+function setAdminMode(enabled, user = null) {
+  isAdmin = Boolean(enabled);
+  currentAdminUser = isAdmin ? user : null;
+  document.body.classList.toggle("admin-mode", isAdmin);
+
+  const modal = document.getElementById("adminModal");
+  const form = document.getElementById("adminLoginForm");
+  const logout = document.getElementById("adminLogoutBtn");
+  const submit = document.getElementById("adminSubmitBtn");
+  const password = document.getElementById("adminPassword");
+  const loginButton = document.getElementById("adminLoginBtn");
+  const colorPicker = document.getElementById("themeColor");
+
+  if (colorPicker) colorPicker.disabled = !isAdmin;
+  if (form) form.hidden = isAdmin;
+  if (logout) logout.hidden = !isAdmin;
+  if (submit) submit.hidden = isAdmin;
+  if (password) password.value = "";
+  if (loginButton) loginButton.textContent = isAdmin ? "مدیریت فعال" : "مدیریت";
+
+  document.querySelectorAll(".admin-only").forEach(element => {
+    element.hidden = !isAdmin;
+  });
+
+  renderInterests();
+  renderTasks();
+  if (isAdmin) showAdminMessage("ورود مدیر با موفقیت انجام شد.", "success");
+}
+
+function openAdminModal() {
+  const modal = document.getElementById("adminModal");
+  if (!modal) return;
+  modal.hidden = false;
+  modal.setAttribute("aria-hidden", "false");
+  showAdminMessage(isAdmin ? "حساب مدیر فعال است." : "برای ورود، ایمیل و رمز عبور حساب مدیر را وارد کن.");
+}
+
+function closeAdminModal() {
+  const modal = document.getElementById("adminModal");
+  if (!modal) return;
+  modal.hidden = true;
+  modal.setAttribute("aria-hidden", "true");
+}
+
+async function verifyAdmin(user) {
+  if (!user || !supabaseClient) return false;
+
+  // جدول admin_users طبق ساختار فعلی فقط user_id دارد.
+  const { data, error } = await supabaseClient
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Admin verification error:", error.message);
+    return false;
+  }
+  return Boolean(data?.user_id);
+}
+
+async function initializeSupabase() {
+  if (!supabaseClient) {
+    showAdminMessage("اتصال Supabase بارگذاری نشد. اتصال اینترنت و اسکریپت Supabase را بررسی کن.", "error");
+    return;
+  }
+
+  const hasRemoteSettings = await loadSettingsFromSupabase();
+
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session?.user) {
+    const allowed = await verifyAdmin(session.user);
+    if (allowed) {
+      setAdminMode(true, session.user);
+      if (!hasRemoteSettings) await saveSettingsToSupabase();
+    } else {
+      await supabaseClient.auth.signOut();
+      setAdminMode(false);
+    }
+  }
+
+  const picker = document.getElementById("themeColor");
+  if (picker) picker.value = themeColor;
+  applyColor(themeColor);
+  applyLanguage();
+}
+
+async function handleAdminLogin(event) {
+  event.preventDefault();
+  if (!supabaseClient) {
+    showAdminMessage("اتصال Supabase در دسترس نیست.", "error");
+    return;
+  }
+
+  const email = document.getElementById("adminEmail")?.value.trim();
+  const password = document.getElementById("adminPassword")?.value;
+  const submit = document.getElementById("adminSubmitBtn");
+  if (!email || !password) return;
+
+  if (submit) {
+    submit.disabled = true;
+    submit.textContent = "در حال بررسی...";
+  }
+  showAdminMessage("در حال ورود امن...");
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+  if (error) {
+    showAdminMessage("ورود ناموفق بود. ایمیل یا رمز عبور را بررسی کن.", "error");
+  } else {
+    const allowed = await verifyAdmin(data.user);
+    if (!allowed) {
+      await supabaseClient.auth.signOut();
+      setAdminMode(false);
+      showAdminMessage("این حساب دسترسی مدیر ندارد.", "error");
+    } else {
+      setAdminMode(true, data.user);
+      const hasRemoteSettings = await loadSettingsFromSupabase();
+      if (!hasRemoteSettings) await saveSettingsToSupabase();
+      const picker = document.getElementById("themeColor");
+      if (picker) picker.value = themeColor;
+      applyColor(themeColor);
+      applyLanguage();
+    }
+  }
+
+  if (submit) {
+    submit.disabled = false;
+    submit.textContent = "ورود امن";
+  }
+}
+
+async function handleAdminLogout() {
+  if (supabaseClient) await supabaseClient.auth.signOut();
+  setAdminMode(false);
+  closeAdminModal();
+  showAdminMessage("از حساب مدیر خارج شدی.");
 }
 
 // تغییر زبان
@@ -215,6 +439,7 @@ function applyLanguage() {
 function changeLanguage() {
   language = language === "fa" ? "en" : "fa";
   localStorage.setItem("language", language);
+  saveData();
   applyLanguage();
 }
 
@@ -227,15 +452,15 @@ function setupColorPicker() {
   const picker = document.getElementById("themeColor");
   if (!picker) return;
 
-  const savedColor = localStorage.getItem("themeColor") || "#c5c6c8";
-
-  picker.value = savedColor;
-  applyColor(savedColor);
+  picker.value = themeColor;
+  picker.disabled = !isAdmin;
+  applyColor(themeColor);
 
   picker.addEventListener("input", event => {
-    const color = event.target.value;
-    applyColor(color);
-    localStorage.setItem("themeColor", color);
+    if (!isAdmin) return;
+    themeColor = event.target.value;
+    applyColor(themeColor);
+    saveData();
   });
 }
 
@@ -323,6 +548,8 @@ function renderInterests() {
     const button = document.createElement("button");
 
     button.className = "interest-tag";
+    button.disabled = !isAdmin;
+    button.title = isAdmin ? "" : (language === "fa" ? "فقط مدیر می‌تواند تغییر دهد" : "Only the admin can edit");
 
     const selected = selectedInterests.includes(item.fa);
 
@@ -371,6 +598,7 @@ function renderSelectedInterests() {
 
     const button = document.createElement("button");
     button.className = "interest-tag selected";
+    button.disabled = !isAdmin;
     button.textContent = "✓ " + name;
 
     button.addEventListener("click", () => {
@@ -385,6 +613,7 @@ function renderSelectedInterests() {
 
 // اضافه کردن علاقه دلخواه
 function addCustomInterest() {
+  if (!isAdmin) return;
   const input = document.getElementById("interestInput");
   if (!input) return;
 
@@ -418,6 +647,7 @@ function addCustomInterest() {
 }
 
 function clearInterests() {
+  if (!isAdmin) return;
   selectedInterests = [];
   saveData();
   renderInterests();
@@ -425,6 +655,7 @@ function clearInterests() {
 
 // کارهای روزانه
 function addTask() {
+  if (!isAdmin) return;
   const input = document.getElementById("taskInput");
   if (!input) return;
 
@@ -462,6 +693,7 @@ function renderTasks() {
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = task.done;
+    checkbox.disabled = !isAdmin;
 
     checkbox.addEventListener("change", () => {
       task.done = checkbox.checked;
@@ -478,6 +710,7 @@ function renderTasks() {
     remove.type = "button";
     remove.textContent = "×";
     remove.title = language === "fa" ? "حذف" : "Delete";
+    remove.disabled = !isAdmin;
 
     remove.addEventListener("click", () => {
       tasks = tasks.filter(x => x.id !== task.id);
@@ -603,7 +836,7 @@ async function getWeather() {
 }
 
 // راه‌اندازی
-document.addEventListener("DOMContentLoaded", () => {
+ document.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("languageBtn")
     ?.addEventListener("click", changeLanguage);
 
@@ -632,9 +865,30 @@ document.addEventListener("DOMContentLoaded", () => {
       if (event.key === "Enter") addTask();
     });
 
+  document.getElementById("adminLoginBtn")
+    ?.addEventListener("click", openAdminModal);
+  document.getElementById("closeAdminModal")
+    ?.addEventListener("click", closeAdminModal);
+  document.querySelector("[data-close-admin]")
+    ?.addEventListener("click", closeAdminModal);
+  document.getElementById("adminLoginForm")
+    ?.addEventListener("submit", handleAdminLogin);
+  document.getElementById("adminLogoutBtn")
+    ?.addEventListener("click", handleAdminLogout);
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeAdminModal();
+  });
+
+  document.querySelector(".custom-interest")?.classList.add("admin-only");
+  document.getElementById("clearInterests")?.classList.add("admin-only");
+  document.querySelector(".task-entry")?.classList.add("admin-only");
+  document.querySelector(".color-picker")?.classList.add("admin-only");
+
   setupColorPicker();
+  setAdminMode(false);
   applyLanguage();
   updateClock();
-
+  await initializeSupabase();
   setInterval(updateClock, 1000);
 });

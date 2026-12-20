@@ -864,3 +864,22 @@ html[dir="ltr"] .label-bottom {
 html[dir="ltr"] .project-card h3 {
   text-align: left;
 }
+
+
+/* Private administrator access */
+.admin-login-btn { white-space: nowrap; }
+.admin-modal[hidden] { display: none; }
+.admin-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; }
+.admin-modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.78); backdrop-filter: blur(8px); }
+.admin-modal-card { position: relative; z-index: 1; width: min(440px, 100%); padding: 32px; border: 1px solid var(--border); background: #17181b; box-shadow: 0 25px 90px rgba(0,0,0,.55); }
+.admin-modal-card h2 { margin: 10px 0 4px; font-size: 23px; }
+.admin-modal-note, .admin-message { color: var(--muted); font-size: 12px; }
+.admin-login-form { display: grid; gap: 10px; margin-top: 20px; }
+.admin-login-form label { color: var(--muted); font-size: 11px; }
+.admin-login-form button { margin-top: 8px; }
+.admin-close { position: absolute; top: 10px; inset-inline-end: 12px; border: 0; background: transparent; color: var(--muted); font-size: 26px; }
+.admin-message.error { color: #e59b9b; }
+.admin-message.success { color: #8bc7a2; }
+body.admin-mode .color-picker { border-color: var(--primary); }
+body:not(.admin-mode) .admin-only { display: none !important; }
+@media (max-width: 560px) { .admin-modal-card { padding: 24px 18px; } }

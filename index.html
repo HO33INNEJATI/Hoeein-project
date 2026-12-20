@@ -35,6 +35,7 @@
         <span>◉</span>
       </label>
       <button id="languageBtn" class="language-btn">EN</button>
+      <button id="adminLoginBtn" class="language-btn admin-login-btn" type="button">مدیریت</button>
     </div>
   </header>
 
@@ -246,6 +247,25 @@
     </section>
   </main>
 
+  <section id="adminModal" class="admin-modal" hidden aria-hidden="true">
+    <div class="admin-modal-backdrop" data-close-admin></div>
+    <div class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <button id="closeAdminModal" class="admin-close" type="button" aria-label="Close">×</button>
+      <span class="card-eyebrow">PRIVATE ACCESS</span>
+      <h2 id="adminModalTitle">ورود مدیر سایت</h2>
+      <p class="admin-modal-note">برای تغییر تنظیمات سایت وارد حساب مدیر شو.</p>
+      <form id="adminLoginForm" class="admin-login-form">
+        <label for="adminEmail">ایمیل</label>
+        <input id="adminEmail" type="email" autocomplete="username" value="hosseinnejati08@gmail.com" required>
+        <label for="adminPassword">رمز عبور</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" required>
+        <button id="adminSubmitBtn" class="button button-light" type="submit">ورود امن</button>
+        <p id="adminMessage" class="admin-message" role="status"></p>
+      </form>
+      <button id="adminLogoutBtn" class="button button-outline" type="button" hidden>خروج از حساب مدیر</button>
+    </div>
+  </section>
+
   <footer class="footer">
     <a class="brand" href="#home">
       <span class="brand-symbol">H</span>
@@ -255,6 +275,7 @@
     <span data-i18n="madeWith">ساخته شده با علاقه و خلاقیت</span>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="script.js"></script>
 </body>
 </html>
